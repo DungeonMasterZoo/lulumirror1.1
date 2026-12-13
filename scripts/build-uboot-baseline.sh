@@ -49,6 +49,9 @@ fi
 # Build a separate archive so this target-only experimental patch never
 # changes the shared vendor checkout.
 mkdir -p "$root/build"
+# Remove leftover isolated source copies from previous runs before creating
+# a new one, so repeated builds do not accumulate gigabytes of stale trees.
+rm -rf "$root"/build/uboot-direct-source.??????
 isolated=$(mktemp -d "$root/build/uboot-direct-source.XXXXXX")
 git -C "$src" archive "$revision" > "$isolated/source.tar"
 mkdir "$isolated/source"
