@@ -4,12 +4,13 @@
 
 This is a fork of Jmurzy's process of getting [LemonadeMirror](https://github.com/ikiiftekhar2/lemonademirror), a Debian-based system, running on a MIRROR with the original NXP i.MX8M Mini board. This version is stripped to bare essentials, and simplified where possible. The original project is run on an apple silicon mac, using Mise. For this version, I have foregone mise in favor of a more reproducable dockerfile. While this aims to be system-agnostic, it was written from my Arch Linux PC.
 
+Platform-specific notes:
+- Windows: [docs/windows.md](docs/windows.md)
+- macOS: [docs/macos.md](docs/macos.md)
+
 The original repo suggests you point an llm agent at the repo in order to give it needed context to help you. If I've done my job well, no such agent should be needed. YMMV.
 
 # Steps
-## Platform notes
-On Windows, see [docs/windows.md](docs/windows.md) for WSL2 USB passthrough setup before running the steps below.
-On MacOS see [docs/macos.md](docs/macos.md)
 ## Prerequisites
 Docker
 ## Setting up your environment
