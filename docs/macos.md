@@ -95,11 +95,13 @@ sync
 
 ### Flash Lemonade
 
-Run the upstream installer natively (it's a shell script):
+Run the upstream installer natively. It's pure Python (standard library only) and works on macOS as-is; pass the **`rdisk`** device:
 
 ```sh
-sh "$PWD/build/lemonademirror-v1.0-kernel-6.18.60/flash-mirror.sh" /dev/rdiskN
+sudo sh "$PWD/build/lemonademirror-v1.0-kernel-6.18.60/flash-mirror.sh" /dev/rdiskN
 ```
+
+Replace `N` with your disk number from `diskutil list`. The tool refuses anything that isn't a Mirror V1.1, backs up `boot_b` first, and verifies both written regions by read-back hash. It prompts for settings interactively, or accept a `--settings KEY=value` file and `--yes-i-have-a-backup` to run non-interactively.
 
 ## Troubleshooting
 
