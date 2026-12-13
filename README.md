@@ -7,6 +7,9 @@ This is a fork of Jmurzy's process of getting [LemonadeMirror](https://github.co
 The original repo suggests you point an llm agent at the repo in order to give it needed context to help you. If I've done my job well, no such agent should be needed. YMMV.
 
 # Steps
+## Platform notes
+On Windows, see [docs/windows.md](docs/windows.md) for WSL2 USB passthrough setup before running the steps below.
+
 ## Prerequisites
 Docker
 ## Setting up your environment
