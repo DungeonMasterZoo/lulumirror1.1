@@ -15,6 +15,10 @@ uuu SDPV: write -f "/code/build/extracted-boot-components/fdt.dtb" -addr 0x43000
 uuu SDPV: write -f "/code/build/shim-package/shim.imx"   -addr 0x40000000
 uuu -t 20 SDPV: jump -addr 0x40000000
 sleep 5s
-mirrordiskuuid=$(for i in /sys/block/*; do grep -q UMS ${i}/device/model 2>/dev/null && echo $i | sed -e 's:/sys/block:/dev:'; done)
-echo "Your disk path is "$mirrordiskuuid
-echo $mirrordiskuuid > /code/build/mirrordiskuuid
+mirrordiskuuid=$(for i in /sys/block/*; do grep -q UMS "${i}/device/model" 2>/dev/null && echo "$i" | sed -e 's:/sys/block:/dev:'; done)
+if [ -z "$mirrordiskuuid" ]; then
+  echo 'No UMS disk found; check that the RAM-only boot succeeded and retry.' >&2
+  exit 1
+fi
+echo "Your disk path is $mirrordiskuuid"
+echo "$mirrordiskuuid" > /code/build/mirrordiskuuid
